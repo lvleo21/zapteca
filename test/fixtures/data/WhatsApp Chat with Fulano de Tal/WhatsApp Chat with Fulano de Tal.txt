@@ -1,0 +1,12 @@
+1/10/26, 09:00 - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them. *Learn more*
+1/10/26, 09:01 - Fulano de Tal: Bom dia! Qual o preço do frete?
+1/10/26, 09:02 - Fulano de Tal: IMG-20260110-WA0001.jpg (file attached)
+*Nome:* Miniatura azul
+*Preço:* R$ 23,00
+1/10/26, 09:05 - Dono Teste: O frete fica R$ 50,00
+via PAC <This message was edited>
+1/10/26, 09:06 - Dono Teste: PTT-20260110-WA0002.opus (file attached)
+1/11/26, 10:00 - Fulano de Tal: This message was deleted
+1/11/26, 10:01 - Dono Teste: <Media omitted>
+1/11/26, 10:02 - Fulano de Tal: 
+1/11/26, 10:03 - Fulano de Tal: veja https://example.com/a_b_c?frete=1 _ok_

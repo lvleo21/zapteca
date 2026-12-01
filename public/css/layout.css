@@ -1,0 +1,96 @@
+/* Estrutura geral: fundo, contêiner, barra lateral + conversa. */
+
+/* Fundo com "blobs" translúcidos e uma faixa iridescente no topo. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 45% 55% at 8% 12%, var(--chat-glow-1), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 92% 85%, var(--chat-glow-2), transparent 70%),
+    radial-gradient(ellipse 30% 35% at 70% 8%, var(--chat-glow-3), transparent 70%),
+    var(--bg-app);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 6px;
+  background: var(--y2k-iridescent);
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+@media (min-width: 1100px) {
+  .app {
+    height: calc(100% - 38px);
+    top: 19px;
+    width: calc(100% - 38px);
+    border-radius: var(--radius-md);
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 18px 50px rgba(80, 120, 190, 0.28);
+  }
+}
+
+/* Barras de título cromadas. */
+.panel-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  height: var(--header-height);
+  padding: 10px 16px;
+  background: var(--chrome);
+  box-shadow: var(--chrome-shadow);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.conversation {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/* Mobile: uma tela por vez (colunas colapsam abaixo de 768px). */
+@media (max-width: 767px) {
+  .sidebar {
+    width: 100%;
+    border-right: 0;
+  }
+
+  .conversation {
+    display: none;
+  }
+
+  .app--chat-open .sidebar {
+    display: none;
+  }
+
+  .app--chat-open .conversation {
+    display: flex;
+  }
+}

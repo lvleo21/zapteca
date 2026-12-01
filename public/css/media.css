@@ -1,0 +1,273 @@
+/* Mídias dentro dos balões: fotos, vídeos, figurinhas, áudios e documentos. */
+.bubble--image,
+.bubble--video {
+  max-width: min(calc(var(--media-size) + 8px), var(--message-max-width));
+  padding: 4px;
+}
+
+.bubble--image .bubble__text,
+.bubble--video .bubble__text {
+  padding: 6px 8px 6px 9px;
+}
+
+.media {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Tamanho fixo evita "pulos" de rolagem enquanto as imagens carregam. */
+.media--image {
+  width: min(var(--media-size), 100%);
+  aspect-ratio: 1;
+  background: var(--placeholder);
+}
+
+.media--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    filter 0.15s,
+    transform 0.2s var(--ease-standard);
+}
+
+.media--image:hover img {
+  filter: brightness(1.05) saturate(1.08);
+  transform: scale(1.02);
+}
+
+.media--broken::after {
+  content: 'Imagem indisponível';
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.media--video {
+  width: min(var(--media-size), 100%);
+  aspect-ratio: 4 / 5;
+  background: #000;
+  object-fit: contain;
+}
+
+/* Hora sobreposta em mídias sem legenda: pílula de vidro escuro. */
+.bubble--media-only.bubble--image .bubble__meta,
+.bubble--media-only.bubble--video .bubble__meta {
+  right: 10px;
+  bottom: 10px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  background: rgba(27, 42, 74, 0.45);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.bubble--media-only.bubble--video .bubble__meta {
+  top: 10px;
+  bottom: auto;
+}
+
+.bubble--media-only .bubble__ticks {
+  color: inherit;
+}
+
+/* Figurinhas: sem balão. */
+.message--sticker .bubble {
+  padding: 0 0 24px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.media--sticker {
+  width: var(--sticker-size);
+  height: var(--sticker-size);
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 4px 8px rgba(120, 160, 220, 0.35));
+}
+
+.message--sticker .bubble__meta {
+  right: 0;
+  bottom: 0;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  color: var(--meta);
+  background: var(--glass);
+  box-shadow: var(--gloss-sm);
+}
+
+/* Mensagens de voz. */
+.bubble--voice,
+.bubble--audio {
+  padding: 8px 12px 9px 8px;
+}
+
+.audio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(336px, 70vw);
+}
+
+.audio__avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.audio__mic {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  color: var(--ink-pink);
+  filter: drop-shadow(0 0 2px var(--surface));
+}
+
+/* Botão de play: bolha de gel. */
+.audio__play {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--y2k-text);
+  background: var(--y2k-aqua-gel);
+  box-shadow: var(--y2k-shadow-bubble);
+  transition: transform 0.12s var(--ease-standard);
+}
+
+.audio__play .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.audio__play:hover {
+  transform: scale(1.06);
+}
+
+.audio__play:active {
+  transform: scale(0.98);
+}
+
+.audio__body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  padding-top: 12px;
+}
+
+.audio__info {
+  display: flex;
+  height: 15px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--meta);
+}
+
+.message--out .audio__info {
+  color: var(--meta-out);
+}
+
+.audio__rate {
+  display: none;
+  align-self: center;
+  flex-shrink: 0;
+  min-width: 48px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  color: var(--y2k-on-primary);
+  background: var(--y2k-hotpink);
+  box-shadow: var(--y2k-shadow-chrome);
+}
+
+.audio--playing .audio__rate {
+  display: inline-block;
+}
+
+.audio--playing .audio__avatar {
+  display: none;
+}
+
+.audio--error .audio__play {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Barra de progresso: trilho prateado, preenchimento iridescente, botão cromado. */
+.audio__progress {
+  --progress: 0%;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.audio__progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(90deg, var(--y2k-primary), var(--y2k-hotpink)) 0 0 / var(--progress) 100% no-repeat,
+    var(--track);
+}
+
+.audio__progress::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(90deg, var(--y2k-primary), var(--y2k-hotpink)) 0 0 / var(--progress) 100% no-repeat,
+    var(--track);
+}
+
+.audio__progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--y2k-chrome-metal);
+  box-shadow:
+    var(--y2k-shadow-chrome),
+    0 1px 3px rgba(27, 42, 74, 0.4);
+}
+
+.audio__progress::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--y2k-chrome-metal);
+  box-shadow:
+    var(--y2k-shadow-chrome),
+    0 1px 3px rgba(27, 42, 74, 0.4);
+}
+
+/* Documentos genéricos. */
+.media--document {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+  background: var(--code-bg);
+}
+
+.media__filename {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

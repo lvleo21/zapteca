@@ -1,0 +1,200 @@
+/* Mensagens: balões em "bolha", metadados, separadores e avisos do sistema. */
+.message {
+  display: flex;
+  margin-top: 3px;
+}
+
+.message--first {
+  margin-top: 12px;
+}
+
+.message--in {
+  justify-content: flex-start;
+}
+
+.message--out {
+  justify-content: flex-end;
+}
+
+/*
+ * Balões arredondados (raio md). A primeira mensagem de cada grupo tem o
+ * canto do lado do remetente mais fechado, no lugar do "rabicho".
+ */
+.bubble {
+  --meta-width: 46px;
+  position: relative;
+  max-width: var(--message-max-width);
+  min-width: 0;
+  padding: 7px 12px 9px 13px;
+  border-radius: var(--radius-md);
+  color: var(--bubble-text);
+  background: var(--bubble-in);
+  box-shadow: var(--gloss-sm);
+  overflow-wrap: anywhere;
+}
+
+.message--out .bubble {
+  --meta-width: 66px;
+  color: var(--bubble-out-text);
+  background: var(--bubble-out);
+  background-color: var(--bubble-out-solid);
+}
+
+.message--first.message--in .bubble {
+  border-top-left-radius: 6px;
+}
+
+.message--first.message--out .bubble {
+  border-top-right-radius: 6px;
+}
+
+.bubble--edited {
+  --meta-width: 98px;
+}
+
+.message--out .bubble--edited {
+  --meta-width: 118px;
+}
+
+@media (max-width: 767px) {
+  .bubble {
+    max-width: 85%;
+  }
+}
+
+/* Texto. */
+.bubble__text {
+  white-space: pre-wrap;
+  line-height: 19px;
+}
+
+.bubble__text strong {
+  font-weight: 600;
+}
+
+.bubble__text code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+.bubble__text a {
+  word-break: break-all;
+}
+
+.message--out .bubble__text a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+}
+
+.bubble__text--jumbo {
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.bubble__text--notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.message--out .bubble__text--notice {
+  color: var(--meta-out);
+}
+
+.bubble__notice-icon {
+  opacity: 0.8;
+}
+
+/* Reserva espaço no fim da última linha para hora/ticks. */
+.bubble__spacer {
+  display: inline-block;
+  width: var(--meta-width);
+  height: 1px;
+  vertical-align: middle;
+}
+
+.bubble__meta {
+  position: absolute;
+  right: 12px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--meta);
+  white-space: nowrap;
+}
+
+.message--out .bubble__meta {
+  color: var(--meta-out);
+}
+
+.bubble__edited {
+  margin-right: 2px;
+}
+
+.bubble__ticks {
+  color: var(--ticks);
+}
+
+/* Separadores de data: pílulas cromadas fixas no topo ao rolar. */
+.date-separator {
+  position: sticky;
+  top: 6px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 6px;
+  pointer-events: none;
+}
+
+/*
+ * Os separadores fixos se empilham no topo: largura mínima igual e sem
+ * sombra externa fazem o mais recente cobrir totalmente os anteriores.
+ */
+.date-separator__label {
+  min-width: 184px;
+  padding: 6px 14px;
+  border: 1px solid rgba(159, 176, 196, 0.7);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--chip-text);
+  background: var(--chrome);
+  box-shadow: var(--chrome-shadow);
+  pointer-events: auto;
+}
+
+/* Mensagens do sistema: vidro translúcido. */
+.system-message {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 6px;
+}
+
+.system-message__text {
+  max-width: min(560px, 90%);
+  padding: 7px 16px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--chip-text);
+  background: var(--glass);
+  box-shadow: var(--gloss-sm);
+  backdrop-filter: blur(8px);
+}
+
+.system-message--notice .system-message__text {
+  color: var(--notice-text);
+  background: var(--notice-bg);
+}

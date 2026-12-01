@@ -1,0 +1,318 @@
+/* Barra lateral: cabeçalho, busca, lista de conversas e busca global. */
+.sidebar__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar__search {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Campo em pílula, afundado, com anel de foco primário. */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 38px;
+  padding: 0 14px 0 16px;
+  border-radius: var(--radius-pill);
+  color: var(--icon);
+  background: var(--surface-sunken);
+  box-shadow: var(--inset-field);
+  transition: box-shadow 0.12s;
+}
+
+.search:focus-within {
+  outline: 2px solid var(--y2k-primary);
+  outline-offset: 2px;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.search__input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Área rolável com a lista de conversas e os resultados da busca global. */
+.sidebar__results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar__section-title {
+  padding: 18px 16px 10px 22px;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.chat-list {
+  min-height: 0;
+  padding: 6px 8px;
+}
+
+.chat-list__empty {
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.chat-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 72px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition:
+    background-color 0.12s,
+    transform 0.12s var(--ease-standard);
+}
+
+.chat-item:hover {
+  background: var(--surface-hover);
+}
+
+.chat-item--active,
+.chat-item--active:hover {
+  background: var(--surface-active);
+  box-shadow: inset 3px 0 0 var(--y2k-primary);
+}
+
+.chat-item__content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.chat-item__row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chat-item__title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-item__date {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chat-item__preview {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.chat-item__ticks {
+  color: var(--ticks);
+}
+
+.chat-item__preview-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Busca global: resultados de mensagens. */
+.global-search {
+  padding-bottom: 8px;
+}
+
+.global-search__status {
+  padding: 0 16px 8px 22px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.global-search__list {
+  padding: 0 8px;
+}
+
+.search-hit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 12px 8px 10px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: background-color 0.12s;
+}
+
+.search-hit:hover {
+  background: var(--surface-hover);
+}
+
+.search-hit__content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.search-hit__row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.search-hit__chat {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-hit__date {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.search-hit__snippet {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.search-hit__author {
+  color: var(--text);
+}
+
+.search-hit .search-mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--mark);
+}
+
+.global-search__more {
+  display: flex;
+  width: calc(100% - 32px);
+  margin: 12px 16px 16px;
+}
+
+/* Rodapé fixo com a importação; a lista rola acima dele. */
+.sidebar__footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 -10px 18px -12px rgba(80, 120, 190, 0.45);
+}
+
+.import__button {
+  width: 100%;
+}
+
+.import__message {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--surface-sunken);
+}
+
+.import__message[data-tone='success'] {
+  background: linear-gradient(90deg, rgba(192, 240, 255, 0.85), rgba(138, 182, 255, 0.35));
+}
+
+.import__message[data-tone='error'] {
+  color: var(--error);
+  background: rgba(255, 143, 214, 0.18);
+}
+
+.import__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px 2px;
+}
+
+.import__progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.import__progress-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.import__cancel {
+  width: 32px;
+  height: 32px;
+}
+
+.import__bar {
+  --progress: 0%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background:
+    var(--y2k-iridescent) 0 0 / var(--progress) 100% no-repeat,
+    var(--surface-sunken);
+  box-shadow: var(--inset-field);
+  transition: background-size 0.2s ease-out;
+}

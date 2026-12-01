@@ -1,0 +1,174 @@
+/* Painel da conversa: estado vazio, cabeçalho, área de mensagens e rodapé. */
+.conversation__empty {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px;
+  overflow-y: auto;
+  color: var(--text-muted);
+  background:
+    radial-gradient(circle at 50% 38%, var(--chat-glow-2), transparent 45%),
+    radial-gradient(circle at 30% 70%, var(--chat-glow-1), transparent 40%),
+    var(--surface-sunken);
+}
+
+.conversation__empty::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--y2k-iridescent);
+}
+
+.conversation__panel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.conversation__header {
+  z-index: 2;
+}
+
+.conversation__back {
+  display: none;
+  margin-left: -8px;
+}
+
+@media (max-width: 767px) {
+  .conversation__back {
+    display: inline-flex;
+  }
+
+  /* No celular, a seta de voltar já fecha a conversa. */
+  .conversation__close {
+    display: none;
+  }
+}
+
+.conversation__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation__title {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation__subtitle {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation__action {
+  flex-shrink: 0;
+  margin-right: -6px;
+}
+
+/* Papel de parede: grade de pontos + brilhos suaves. */
+.conversation__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background-color: var(--chat-bg);
+  background-image:
+    radial-gradient(var(--chat-dots) 1.2px, transparent 1.7px),
+    radial-gradient(ellipse 60% 45% at 0% 0%, var(--chat-glow-1), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, var(--chat-glow-2), transparent 70%);
+  background-size:
+    24px 24px,
+    100% 100%,
+    100% 100%;
+}
+
+.messages {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 0 8px;
+}
+
+.messages__loader {
+  padding: 8px;
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.messages__status {
+  align-self: center;
+  max-width: min(520px, 100%);
+  margin-top: 24px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  text-align: center;
+  color: var(--chip-text);
+  background: var(--glass);
+  box-shadow: var(--gloss-sm);
+  backdrop-filter: blur(8px);
+}
+
+.messages__status--error {
+  color: var(--error);
+}
+
+.messages__list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(12px, 7%, 63px);
+}
+
+.scroll-bottom {
+  position: absolute;
+  right: 22px;
+  bottom: 80px; /* acima da lupa de busca */
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--icon);
+  background: var(--surface);
+  box-shadow: var(--gloss);
+  transition: transform 0.12s var(--ease-standard);
+}
+
+.scroll-bottom:hover {
+  transform: translateY(-2px);
+}
+
+.conversation__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--chrome);
+  box-shadow: var(--chrome-shadow);
+}

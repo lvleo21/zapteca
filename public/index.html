@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Zapteca</title>
+    <meta name="description" content="Zapteca: seu acervo de conversas exportadas do WhatsApp." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="/vendor/michroma/index.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/conversation.css" />
+    <link rel="stylesheet" href="css/messages.css" />
+    <link rel="stylesheet" href="css/media.css" />
+    <link rel="stylesheet" href="css/search.css" />
+    <link rel="stylesheet" href="css/empty-states.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
+    <link rel="stylesheet" href="css/viewer.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar" aria-label="Conversas">
+        <header class="panel-header sidebar__header">
+          <span class="brand-mark" aria-hidden="true">Z</span>
+          <h1 class="sidebar__title">Zapteca</h1>
+        </header>
+
+        <div class="sidebar__search" id="sidebar-search">
+          <label class="search">
+            <span class="search__icon" data-icon="search" data-icon-size="20"></span>
+            <span class="visually-hidden">Pesquisar conversas e mensagens</span>
+            <input class="search__input" id="chat-search" type="search" placeholder="Pesquisar conversas e mensagens" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="sidebar__results">
+          <div class="sidebar__empty" id="sidebar-no-chats" hidden></div>
+          <div class="sidebar__empty" id="sidebar-search-empty" hidden></div>
+
+          <h2 class="sidebar__section-title" id="chat-list-heading" hidden>Conversas</h2>
+          <ul class="chat-list" id="chat-list" aria-labelledby="chat-list-heading">
+            <li class="chat-list__loading" role="status">Carregando conversas…</li>
+          </ul>
+
+          <section class="global-search" id="global-search" aria-labelledby="global-search-heading" hidden>
+            <h2 class="sidebar__section-title" id="global-search-heading">Mensagens</h2>
+            <p class="global-search__status" data-ref="status" aria-live="polite"></p>
+            <ul class="global-search__list" data-ref="list"></ul>
+            <button class="btn global-search__more" type="button" data-ref="more" hidden>Carregar mais resultados</button>
+          </section>
+        </div>
+
+        <footer class="sidebar__footer" id="import">
+          <p class="import__message" data-ref="message" role="status" hidden></p>
+          <div class="import__progress" data-ref="progress" role="progressbar" aria-label="Progresso da importação" aria-valuemin="0" aria-valuemax="100" hidden>
+            <div class="import__progress-row">
+              <span class="import__progress-label" data-ref="progressLabel"></span>
+              <button class="icon-button import__cancel" type="button" data-ref="cancel" aria-label="Cancelar importação" title="Cancelar">
+                <span data-icon="close" data-icon-size="18"></span>
+              </button>
+            </div>
+            <div class="import__bar" data-ref="bar"></div>
+          </div>
+          <button class="btn btn--gel import__button" type="button" data-ref="button">
+            <span data-icon="upload" data-icon-size="18"></span>
+            Importar conversa
+          </button>
+          <input class="visually-hidden" type="file" data-ref="input" webkitdirectory directory multiple tabindex="-1" aria-hidden="true" />
+        </footer>
+      </aside>
+
+      <main class="conversation" id="conversation">
+        <section class="conversation__empty" data-ref="empty" aria-live="polite"></section>
+
+        <section class="conversation__panel" data-ref="panel" hidden>
+          <header class="panel-header conversation__header">
+            <button class="icon-button conversation__back" type="button" data-ref="back" aria-label="Voltar para as conversas">
+              <span data-icon="back"></span>
+            </button>
+            <span data-ref="avatar"></span>
+            <div class="conversation__info">
+              <h2 class="conversation__title" data-ref="title"></h2>
+              <p class="conversation__subtitle" data-ref="subtitle"></p>
+            </div>
+            <button class="icon-button conversation__action" type="button" data-ref="galleryButton" aria-label="Abrir galeria de mídia" title="Galeria de mídia">
+              <span data-icon="gallery"></span>
+            </button>
+            <button class="icon-button conversation__action conversation__close" type="button" data-ref="closeButton" aria-label="Fechar conversa" title="Fechar conversa">
+              <span data-icon="close"></span>
+            </button>
+          </header>
+
+          <div class="conversation__body">
+            <div class="messages" data-ref="scroller">
+              <p class="messages__loader" data-ref="loader">Role para cima para carregar mensagens antigas…</p>
+              <ol class="messages__list" data-ref="list" aria-live="off"></ol>
+            </div>
+            <button class="scroll-bottom" type="button" data-ref="scrollBottom" aria-label="Ir para a última mensagem" hidden>
+              <span data-icon="chevronDown"></span>
+            </button>
+
+            <button class="search-fab" type="button" data-ref="searchToggle" aria-label="Buscar mensagens nesta conversa" title="Buscar mensagens">
+              <span data-icon="search"></span>
+            </button>
+            <div class="chat-search" role="search" data-ref="searchBar" hidden>
+              <span class="chat-search__icon" data-icon="search" data-icon-size="20"></span>
+              <label class="visually-hidden" for="chat-search-input">Buscar mensagens</label>
+              <input class="chat-search__input" id="chat-search-input" type="search" placeholder="Buscar mensagens" autocomplete="off" data-ref="searchInput" />
+              <span class="chat-search__count" data-ref="searchCount" aria-live="polite"></span>
+              <button class="icon-button chat-search__button" type="button" data-ref="searchPrev" aria-label="Ocorrência anterior (mais antiga)" title="Anterior (Enter / ↑)" disabled>
+                <span data-icon="chevronUp"></span>
+              </button>
+              <button class="icon-button chat-search__button" type="button" data-ref="searchNext" aria-label="Próxima ocorrência (mais recente)" title="Próxima (Shift+Enter / ↓)" disabled>
+                <span data-icon="chevronDown"></span>
+              </button>
+              <button class="icon-button chat-search__button" type="button" data-ref="searchClose" aria-label="Fechar busca" title="Fechar (Esc)">
+                <span data-icon="close" data-icon-size="20"></span>
+              </button>
+            </div>
+          </div>
+
+          <footer class="conversation__footer">
+            <span data-icon="lock" data-icon-size="14"></span>
+            Histórico exportado do WhatsApp · somente leitura
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <div id="gallery-modal" hidden></div>
+    <div id="media-viewer" hidden></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

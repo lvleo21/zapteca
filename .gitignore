@@ -1,0 +1,23 @@
+# Dependências e Yarn (Berry)
+node_modules/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Exportações do WhatsApp (dados pessoais)
+data/*
+!data/.gitkeep
+
+# Diversos
+coverage/
+*.log
+.DS_Store

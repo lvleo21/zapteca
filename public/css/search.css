@@ -1,0 +1,136 @@
+/* Busca na conversa: lupa flutuante, barra e destaques. */
+
+/* Lupa: bolha de gel aqua (botão primário do design system). */
+.search-fab {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--y2k-text);
+  background: var(--y2k-aqua-gel);
+  box-shadow: var(--y2k-shadow-bubble);
+  transition:
+    transform 0.12s var(--ease-standard),
+    filter 0.12s var(--ease-standard);
+}
+
+.search-fab:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.05);
+  filter: brightness(0.96);
+}
+
+.search-fab:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.search-fab:disabled {
+  opacity: 0.5;
+}
+
+.chat-search {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: min(460px, calc(100% - 40px));
+  height: 52px;
+  padding: 0 6px 0 16px;
+  border-radius: var(--radius-pill);
+  color: var(--icon);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--border),
+    var(--gloss);
+  animation: chat-search-in 0.25s var(--ease-standard);
+}
+
+@keyframes chat-search-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+.chat-search:focus-within {
+  outline: 2px solid var(--y2k-primary);
+  outline-offset: 2px;
+}
+
+.chat-search__icon {
+  margin-right: 8px;
+}
+
+.chat-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.chat-search__input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.chat-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.chat-search__count {
+  flex-shrink: 0;
+  padding: 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-search--empty .chat-search__count {
+  color: var(--error);
+}
+
+.chat-search__button {
+  width: 36px;
+  height: 36px;
+}
+
+/* Destaques no texto das mensagens. */
+.search-mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  color: inherit;
+  background: var(--mark);
+}
+
+.search-mark--current {
+  color: var(--mark-current-text);
+  background: var(--mark-current);
+  box-shadow: 0 0 0 2px var(--mark-current), 0 0 10px rgba(255, 143, 214, 0.8);
+}
+
+@media (max-width: 767px) {
+  .chat-search {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .search-fab {
+    right: 16px;
+    bottom: 12px;
+  }
+}

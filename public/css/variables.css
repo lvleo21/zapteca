@@ -1,0 +1,157 @@
+/*
+ * Design system: Y2K Futurism (https://designmd.app/library/y2k-futurism)
+ *
+ * Camada 1: tokens do design system, com os valores originais.
+ * Camada 2: aliases semânticos usados pelo resto do CSS. O tema escuro
+ *           ("Y2K noturno", derivado das mesmas cores, pois o design system
+ *           não define um) redefine só esta camada.
+ */
+:root {
+  /* ── Camada 1: tokens Y2K ─────────────────────────────────────────── */
+  --y2k-bg: #dfe9f5;
+  --y2k-surface: #ffffff;
+  --y2k-text: #1b2a4a;
+  --y2k-text-muted: #5a6b8c;
+  --y2k-primary: #8ab6ff;
+  --y2k-accent: #c0f0ff;
+  --y2k-silver: #c7d2df;
+  --y2k-lilac: #d6c7ff;
+  --y2k-hotpink: #ff8fd6;
+  --y2k-on-primary: #111111;
+
+  --y2k-aqua-gel: linear-gradient(180deg, #ffffff 0%, #c0f0ff 45%, #8ab6ff 100%);
+  --y2k-chrome-metal: linear-gradient(180deg, #f4f8ff, #c7d2df 50%, #9fb0c4 51%, #eef3fb);
+  --y2k-shadow-bubble: inset 0 2px 6px rgba(255, 255, 255, 0.9), 0 6px 14px rgba(120, 160, 220, 0.4);
+  --y2k-shadow-chrome: inset 0 1px 0 #ffffff, inset 0 -3px 6px rgba(0, 0, 0, 0.15);
+
+  --ease-standard: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --radius-sm: 8px;
+  --radius-md: 18px;
+  --radius-pill: 999px;
+
+  --font-display: 'Michroma', 'Orbitron', 'Eurostile', sans-serif;
+  /* Texto corrido das mensagens: sans legível (Michroma é display, peso único). */
+  --font-text: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, Ubuntu, Cantarell, sans-serif;
+  --font-size-base: 14.2px;
+
+  /* Derivados para contraste WCAG AA (o primário puro não passa como texto). */
+  --y2k-primary-ink: #2f5fb8;
+  --y2k-hotpink-ink: #c2338f;
+  --y2k-iridescent: linear-gradient(110deg, #c0f0ff 0%, #8ab6ff 30%, #d6c7ff 62%, #ff8fd6 100%);
+
+  /* ── Camada 2: aliases semânticos ─────────────────────────────────── */
+  --bg-app: var(--y2k-bg);
+  --surface: var(--y2k-surface);
+  --surface-sunken: #eef3fb;
+  --surface-hover: #f1f6fd;
+  --surface-active: linear-gradient(90deg, rgba(192, 240, 255, 0.75), rgba(214, 199, 255, 0.35));
+  --border: rgba(159, 176, 196, 0.45);
+  --text: var(--y2k-text);
+  --text-muted: var(--y2k-text-muted);
+  --ink: var(--y2k-primary-ink);
+  --ink-pink: var(--y2k-hotpink-ink);
+  --icon: #3e5279;
+
+  --chrome: var(--y2k-chrome-metal);
+  --chrome-shadow: var(--y2k-shadow-chrome);
+  --gloss: var(--y2k-shadow-bubble);
+  --gloss-sm: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(120, 160, 220, 0.35);
+  --gel: var(--y2k-aqua-gel);
+  --inset-field: inset 0 1px 3px rgba(27, 42, 74, 0.16);
+
+  --chat-bg: var(--y2k-bg);
+  --chat-dots: rgba(138, 182, 255, 0.35);
+  --chat-glow-1: rgba(214, 199, 255, 0.55);
+  --chat-glow-2: rgba(192, 240, 255, 0.7);
+  --chat-glow-3: rgba(255, 143, 214, 0.18);
+
+  --bubble-in: var(--y2k-surface);
+  --bubble-out: var(--y2k-aqua-gel);
+  --bubble-out-solid: #cfe3ff;
+  --bubble-text: var(--y2k-text);
+  --bubble-out-text: var(--y2k-text);
+  --meta: var(--y2k-text-muted);
+  --meta-out: rgba(27, 42, 74, 0.72);
+  --ticks: var(--y2k-hotpink-ink);
+  --link: #2a55a8;
+  --code-bg: rgba(27, 42, 74, 0.08);
+
+  --chip-text: var(--y2k-text);
+  --glass: rgba(255, 255, 255, 0.72);
+  --notice-bg: var(--y2k-lilac);
+  --notice-text: var(--y2k-text);
+
+  --mark: rgba(255, 143, 214, 0.35);
+  --mark-current: var(--y2k-hotpink);
+  --mark-current-text: var(--y2k-text);
+
+  --track: var(--y2k-silver);
+  --fill: linear-gradient(90deg, var(--y2k-primary), var(--y2k-hotpink));
+  --placeholder: var(--y2k-silver);
+
+  --overlay: rgba(27, 42, 74, 0.35);
+  --viewer-bg: rgba(223, 233, 245, 0.86);
+  --error: #b4234f;
+
+  --header-height: 60px;
+  --sidebar-width: clamp(300px, 30%, 420px);
+  --message-max-width: 65%;
+  --media-size: 300px;
+  --sticker-size: 160px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-app: #0b1328;
+    --surface: #111b36;
+    --surface-sunken: #18244a;
+    --surface-hover: #172248;
+    --surface-active: linear-gradient(90deg, rgba(138, 182, 255, 0.28), rgba(214, 199, 255, 0.14));
+    --border: rgba(138, 182, 255, 0.16);
+    --text: #e4ecff;
+    --text-muted: #9aaad0;
+    --ink: #a9c8ff;
+    --ink-pink: #ff9fdc;
+    --icon: #b6c6ea;
+
+    --chrome: linear-gradient(180deg, #3a4767, #273350 50%, #1b2440 51%, #2c3858);
+    --chrome-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+    --gloss: inset 0 2px 6px rgba(255, 255, 255, 0.14), 0 6px 14px rgba(0, 0, 0, 0.45);
+    --gloss-sm: inset 0 1px 3px rgba(255, 255, 255, 0.1), 0 3px 8px rgba(0, 0, 0, 0.4);
+    --gel: linear-gradient(180deg, #7fa9f2 0%, #4b7fd6 45%, #2f5fb8 100%);
+    --inset-field: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+
+    --chat-bg: #0b1328;
+    --chat-dots: rgba(138, 182, 255, 0.12);
+    --chat-glow-1: rgba(214, 199, 255, 0.12);
+    --chat-glow-2: rgba(138, 182, 255, 0.14);
+    --chat-glow-3: rgba(255, 143, 214, 0.08);
+
+    --bubble-in: #18244a;
+    --bubble-out: linear-gradient(180deg, #5d8de0 0%, #3a69c2 50%, #2b529e 100%);
+    --bubble-out-solid: #3a69c2;
+    --bubble-text: #e4ecff;
+    --bubble-out-text: #ffffff;
+    --meta: #9aaad0;
+    --meta-out: rgba(255, 255, 255, 0.78);
+    --ticks: #ffb3e6;
+    --link: #b9d3ff;
+    --code-bg: rgba(228, 236, 255, 0.12);
+
+    --chip-text: #e4ecff;
+    --glass: rgba(17, 27, 54, 0.72);
+    --notice-bg: #2d2858;
+    --notice-text: #e9e2ff;
+
+    --mark: rgba(255, 143, 214, 0.3);
+    --mark-current: #ff8fd6;
+    --mark-current-text: #1b2a4a;
+
+    --track: #3a4767;
+    --placeholder: #1d2a50;
+
+    --overlay: rgba(4, 8, 20, 0.6);
+    --viewer-bg: rgba(11, 19, 40, 0.88);
+    --error: #ff8fb0;
+  }
+}

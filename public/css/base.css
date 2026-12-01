@@ -1,0 +1,232 @@
+/* Reset, elementos base e peças reutilizáveis (ícones, botões, avatar). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-text);
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--y2k-text);
+  background: var(--y2k-accent);
+}
+
+/* Scrollbars cromadas e finas. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--y2k-silver) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #f4f8ff, #c7d2df 50%, #9fb0c4 51%, #eef3fb) padding-box;
+}
+
+/* Rótulo em caixa alta do design system (label-caps). */
+.label-caps {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Botão-ícone circular: brilho "bolha" no hover. */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--icon);
+  transition:
+    background-color 0.12s,
+    box-shadow 0.12s,
+    transform 0.12s var(--ease-standard);
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--surface);
+  box-shadow: var(--gloss-sm);
+  transform: translateY(-1px);
+}
+
+.icon-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.icon-button:disabled {
+  opacity: 0.5;
+}
+
+/* Botão do design system (.btn): superfície, raio md, brilho bolha. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--gloss);
+  transition:
+    transform 0.12s var(--ease-standard),
+    box-shadow 0.12s var(--ease-standard),
+    filter 0.12s var(--ease-standard);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+/* Variante primária: gel aqua, para a ação principal da tela. */
+.btn--gel {
+  color: var(--y2k-text);
+  background: var(--y2k-aqua-gel);
+  box-shadow: var(--y2k-shadow-bubble);
+}
+
+/* Avatar "blobject": esfera brilhante com as iniciais. */
+.avatar {
+  --avatar-size: 40px;
+  --avatar-hue: 215;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: calc(var(--avatar-size) * 0.3);
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(27, 42, 74, 0.45);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.9) 0 12%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(160deg, hsl(var(--avatar-hue) 85% 78%), hsl(var(--avatar-hue) 60% 50%));
+  box-shadow:
+    inset 0 -3px 6px rgba(0, 0, 0, 0.18),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    0 3px 8px rgba(120, 160, 220, 0.45);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .btn:hover:not(:disabled),
+  .icon-button:hover:not(:disabled) {
+    transform: none;
+  }
+}
